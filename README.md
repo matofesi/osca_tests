@@ -46,7 +46,11 @@ photo and compare it with `ref/`; the source says what each result means.
 | `prbfetch` | does the left border change what chunky mode reads; which line does the fine scroll act on |
 | `intlace` | interlace in 320 and 640 pixels, on and off; counts the lines of each field |
 
+The assembled programs are in `flx/`: copy them to the SD card and start them from FLOS by name, or send
+one to the emulator (Serial menu, or `osca --send-run flx/lines.flx`). To build them yourself:
+
     make                 assemble to build/*.flx (needs pasmo)
+    make flx             copy the built programs to flx/
     make run P=lines     run one in the emulator
     make test            run all in osca_headless, compare with ref/ (needs python3 + Pillow)
     make ref             accept the current pictures as references
@@ -84,3 +88,5 @@ Things learned the hard way:
 - LineCop: a line has time for 320 writes, but not for 340 (measured on the hardware with `prbcop`).
 - The line draw's offset table may be changed per line: `lut7 = 320+q`, `lut2 = 320+q+1` draws one
   pixel per scanline at any slope (needed for flood fills, see `flood`).
+
+Licence: MIT, see `LICENSE`.

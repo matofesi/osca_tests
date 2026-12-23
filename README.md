@@ -90,4 +90,6 @@ Things learned the hard way:
   pixel per scanline at any slope (needed for flood fills, see `flood`).
 
 Licence: MIT, see `LICENSE`. The register and system names and values in `lib/osca.inc` come from Phil
-Ruston's V6Z80P project (OSCA and FLOS).
+Ruston's V6Z80P project (OSCA and FLOS), which "can be freely used (and modified as desired) for
+non-profit, non-commercial applications" (https://v6z80p.darkbyte.sk/doku.php?id=disclaimers); the MIT
+licence doesn't cover them.

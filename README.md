@@ -89,4 +89,5 @@ Things learned the hard way:
 - The line draw's offset table may be changed per line: `lut7 = 320+q`, `lut2 = 320+q+1` draws one
   pixel per scanline at any slope (needed for flood fills, see `flood`).
 
-Licence: MIT, see `LICENSE`.
+Licence: MIT, see `LICENSE`. The register and system names and values in `lib/osca.inc` come from Phil
+Ruston's V6Z80P project (OSCA and FLOS).

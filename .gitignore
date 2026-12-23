@@ -1,0 +1,5 @@
+build/
+__pycache__/
+# photos and videos of the real hardware
+/2026*.jpg
+/2026*.mp4

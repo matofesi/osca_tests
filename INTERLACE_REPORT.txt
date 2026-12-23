@@ -1,0 +1,37 @@
+OSCA on Tang: screen rolls over HDMI when interlace is on
+
+Core / board version: (please fill in)      OSCA v676, FLOS 6.14, PAL 50 Hz, HDMI to a TV
+
+Problem
+With the interlace bit set (vreg_ext_vidctrl, $20C, bit 2) the whole screen rolls down
+steadily, including the vertical gap. One full roll takes about 12.5 seconds. Without
+the bit the same picture stands still.
+
+How to see it
+Run INTLACE.FLX from FLOS. Space = next mode, Esc = end.
+  mode 1: 320 x 200                 mode 2: 320 x 400, interlace
+  mode 3: 640 x 200 (hi-res)        mode 4: 640 x 400 (hi-res), interlace
+Between modes 1 and 2 (or 3 and 4) only the interlace bit changes, and the start address of the
+picture in each field.
+
+Measured on the Tang (the program counts them from the VRT and field bits of port $07)
+  interlace off:  312 lines in every frame
+  interlace on:   312 and 313 lines in turn, field bit 0 and 1
+This is what the OSCA hardware manual says (625 lines in two fields).
+
+Probable reason
+The video timing of OSCA itself looks right. 312 / 313 lines are 312.5 on average, half a line
+more than without interlace. Half a line per frame adds up to 312 lines in 624 frames = 12.5
+seconds, exactly the time of one roll. So the HDMI output seems to run with a fixed 312 lines
+per frame and to fall behind by one line in every second frame. I have not looked at the
+source of the core.
+
+Possible solutions
+  - let the HDMI frame follow the field length (restart it at each OSCA vertical sync), or
+  - for HDMI, keep 312 lines in both fields but still switch the field bit. Programs
+    then still get both fields, and the screen would stand still with a slight wobble.
+
+Check after a change
+Modes 2 and 4 must stand still. At the top edge there is a red line (field 0) and a green one
+(field 1). With real interlace, red is just above green. If both fields are shown at the same
+place, they blend to yellow.
